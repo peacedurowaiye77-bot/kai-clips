@@ -43,7 +43,8 @@ def main():
     out = sh(["yt-dlp", "--flat-playlist", "--playlist-end", "8",
               "--print", "%(id)s|%(title)s", CHANNEL], timeout=120).stdout
     vods = [l.split("|", 1) for l in out.splitlines() if "|" in l]
-    vods = [(v, t) for v, t in vods if "gta" in t.lower()]
+    gta6 = re.compile(r"gta\s*(6|vi)\b|grand theft auto\s*(6|vi)\b", re.I)
+    vods = [(v, t) for v, t in vods if gta6.search(t)]
     if not vods:
         print("RESULT: no recent Kai Cenat GTA streams found on Twitch")
         return
